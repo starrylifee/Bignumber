@@ -555,7 +555,29 @@ button.wagon:active{translate:0 0;transform:none}
 .guide{padding:0 clamp(18px,4vw,28px) 22px;display:flex;flex-direction:column;line-height:1.5}
 .guide h3{font-size:18px;color:#125c50;margin:14px 0 5px}
 .guide p{font-size:16px;font-weight:530}
-.guide [data-apptteul-footer]{border-top:1px solid #c9d8ce;padding-top:10px}
-.priorNote{order:1;padding:12px 0 0;font-size:15px}
-.priorNote p{font-size:14px;color:#49615d}
-.guide #tdg-slot{order:2}
+.priorNote{border-top:1px solid #d9ded5;margin-top:16px;padding-top:14px;font-size:15px}
+.priorNote p{font-size:14px;color:#49615d;margin-top:4px}
+.appFooter{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 8px;padding:2px max(10px,env(safe-area-inset-right)) max(2px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));border-top:1px solid #d9dacf;color:#365b52;background:#fffdf6;font-size:14px;font-weight:560;line-height:1.45}
+.appFooter nav{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 16px}
+.appFooter a{display:inline-flex;align-items:center;min-height:44px;color:#155e54;text-decoration:underline;text-underline-offset:3px}
+.appFooter .badgeLabel{order:1;font-size:13px;border-left:1px solid #cdd9ce;padding-left:18px;margin-left:12px}
+.appFooter #tdg-slot{order:2;width:min(100%,338px);margin:0}
+/* 배지의 30px 외형을 유지하면서 위아래 여백까지 누를 수 있게 한다. */
+.appFooter #tdg-slot #tdg-profile#tdg-profile>summary{box-sizing:border-box!important;height:44px!important;margin:-12px 0!important;padding:12px 0!important}
+/* 열린 배지의 큰 그래프와 점검 내용은 서로 다른 줄에 놓는다. */
+#tdg-sheet #tdg-profile#tdg-profile.tdg-mini>summary{height:auto!important;min-height:106px!important;margin:6px auto 10px!important}
+#tdg-sheet .tdg-close{min-height:44px;box-sizing:border-box}
+body:has(.badgeLabel) #tdg-sheet .tdg-bar>span::before{content:"이전 버전 · "}
+@media(min-width:960px) and (min-height:740px){
+ body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+ .game{flex:1 0 auto;min-height:0}
+}
+@media(max-width:959px){
+ .appFooter{padding-top:3px;padding-bottom:max(7px,env(safe-area-inset-bottom))}
+ .appFooter nav{width:100%;gap:0 12px}
+ .appFooter .badgeLabel{margin:0;padding:0;border:none}
+}
+@media(max-width:485px){
+ .appFooter .badgeLabel{width:100%;text-align:center}
+ .appFooter nav{font-size:13px;gap:0 10px}
+}
